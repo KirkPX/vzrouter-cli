@@ -52,4 +52,4 @@ jobs:
           npm install -g ./vzrouter-cli-*.tgz
           cd "$RUNNER_TEMP"
           vzrouter --version
-          vzrouter doctor
+          vzrouter doctor --install  # this computer only: a CI machine has no router
