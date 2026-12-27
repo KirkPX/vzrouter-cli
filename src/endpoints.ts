@@ -1,0 +1,60 @@
+// Routes declared in the Verizon router admin page (main.d3841b25.js).
+// A route stays behind the write checks until the admin page confirms it only reads.
+export const PUBLIC_READS = `open/getCurrentProfileMode open/getLoginMetadata open/getModelName open/isDeviceAlive`.split(/\s+/);
+
+export const SESSION_ENDPOINTS = `logout open/getLoginToken open/login`.split(/\s+/);
+
+export const BINARY_READS = `debugInformation downloadBackhaulLogs downloadLogs exportManualSave`.split(/\s+/);
+
+export const BODY_READS = `getBackhaulLogs getBroadbandIpStatus getFirmwareUpgradeStatus getLogs getVendorClassTable
+getWifiDetailsByNetworkType pollDateAndTimeSettings pollRadioSettings pollUpnpConfig pollWifiDetails
+tr181/getParameterValues`.split(/\s+/);
+
+export const EMPTY_READS = `get5gSlicedDevices getARPTable getAccessControlRules getActiveDeviceCount getAutoRefreshStatus
+getBandwidthData getCOAXStats getCellularPingCount getCellularSignalData getChannelAnalysisData
+getChannelChanges getCwmpSettings getDMZConfig getDNSServer getDateAndTime getDeviceDetails
+getDeviceRole getDynamicDNS getExtenderPairStatus getExtenderStatus getFirewallLogFilters
+getHNPBanner getHomePageDetails getIPv6Pinhole getIpv6AddressPrefixStatus getIpv6Configuration
+getIpv6ConnectionList getNDPTable getNetworkConnections getNetworkConnections/4
+getNetworkObjectRules getNodeSpeedTestHistory getNodeSpeedTestResult getParentalControlRule
+getPortConfig getPortMappingRule getPortTriggeringRule getPortforwardingRule getQSWLaunchHistory
+getRadioSettings getRouterDetails getRoutingTable getSSHStatus getSaveRestoreInfo getScanSettings
+getSchedulerRules getSecurityGeneral getSpeedTestMode getStaticNatRules getSystemSettings
+getUpdateCheckStatus getUpnpConfig getVerizonDevices getWarnPromptStatus getWifiStatus
+getWpsSettings pollScanStatus sessionAuthValid showMigrationLogs`.split(/\s+/);
+
+export const CHANGE_ENDPOINTS = `addRoutingTable checkForUpdates clearBackhaulLogs clearInactiveDevice clearLogs
+createAccessControlRules createIpv6Pinhole createNetWorkObjectRules createParentalControlRule
+createPortMappingRule createPortTriggeringRule createPortforwardingRule createSchedulerRules
+createStaticConnection createStaticNatRules deleteAccessControlRules deleteAutoBackupFiles
+deleteDynamicDnsEntry deleteIpv6Pinhole deleteNetWorkObjectRules deleteParentalControlRule/<id>
+deletePortMappingRule deletePortTriggeringRule deletePortforwardingRule deleteSchedulerRules
+deleteStaticNatRules importManualSave performChannelScan releaseOrRenewIpv6DhcpLease restoreAutoSave
+restoreManualSave saveLogs set5gSlicedDevices setCwmpSettings setDeviceRole setSSHStatus startIPPing
+startNodeSpeedTest tr181/deleteTR181object tr181/updateParameterValues updateAccessControlRules
+updateAutoSave updateCellularPingCount updateCwmpStatus updateDMZConfig updateDNSServer
+updateDateAndTime updateDeviceDetails updateDynamicDNS updateFirewallLogFilters updateIPv6Pinhole
+updateIpv6Configuration updateLanIpv6Config updateManualSave updateNetWorkObjectRules
+updateNetworkConnections updateNetworkConnections/4 updateParentalControlRule/<id> updatePassword
+updatePortMappingRule updatePortServices updatePortTriggeringRule updatePortforwardingRule
+updateQSWStatus updateRadioSettings updateRouterDetails updateRoutingTable updateScanSettings
+updateSchedulerRules updateSecurityGeneral updateStaticConnection updateStaticNatRules
+updateSystemSettings updateUpnpConfig updateWanIpv6Config updateWifiDetailsByNetworkType
+updateWpsSettings upgradeFirmware upgradeFirmwareWithFota upgradeFirmwareWithUrl
+upgradeModemFirmware uploadContainerFile`.split(/\s+/);
+
+export const ENDPOINTS = [
+  ...PUBLIC_READS, ...SESSION_ENDPOINTS, ...BINARY_READS, ...BODY_READS, ...EMPTY_READS, ...CHANGE_ENDPOINTS,
+].sort();
+
+
+// The admin page appends a rule, connection, or device identifier to these paths.
+export const SCOPED_CHANGES = `deleteAccessControlRules deleteIpv6Pinhole deleteNetWorkObjectRules
+deleteParentalControlRule deletePortMappingRule deletePortTriggeringRule deletePortforwardingRule
+deleteSchedulerRules updateDeviceDetails updateIPv6Pinhole updateNetWorkObjectRules updateNetworkConnections
+updateParentalControlRule updatePortMappingRule updatePortTriggeringRule updatePortforwardingRule
+updateRoutingTable updateSchedulerRules updateStaticConnection`.split(/\s+/);
+
+export const FILE_CHANGES = [
+  "importManualSave", "upgradeFirmware", "upgradeFirmwareWithFota", "upgradeModemFirmware", "uploadContainerFile",
+];

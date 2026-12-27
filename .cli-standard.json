@@ -1,0 +1,5 @@
+{
+  "exceptions": {
+    "NET-CLIENT": "Permitted variation 3 (a second transport). The router's certificate is not signed by a public authority, so fetch refuses it. src/transport.ts sends every request with node:https and pins the router's certificate by its SHA-256 fingerprint. That file holds the explicit time limit and raises TimeoutError; src/client.ts holds the bounded, visible retry (onRetry, Retry-After) and the redacted errors."
+  }
+}

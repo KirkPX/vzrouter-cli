@@ -1,0 +1,11 @@
+{
+  "baseUrl": "https://192.168.1.1",
+  "account": "default",
+  "readOnly": false,
+  "timeoutMs": 30000,
+  "expect": {
+    "primary": { "name": "MyHome" },
+    "guest": { "name": "MyHome Guest" },
+    "iot": { "name": "MyHome IoT", "enabled": true }
+  }
+}

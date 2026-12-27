@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0
+
+First release.
+
+- `vzrouter login` signs in through the browser and stores the key in the OS keychain.
+- `vzrouter doctor` checks the install, the settings file and the credential store.
+- A settings file sets the base URL, the account, read-only mode and the request timeout.
+- `vzrouter ipv6` shows whether IPv6 is on, and `vzrouter ipv6 on` or `off` switches it.
