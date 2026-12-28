@@ -130,7 +130,7 @@ program
   .option("--status", "Show current auth status (default)")
   .option("--login", "Save a router password")
   .option("--logout", "Sign out and remove the saved router session and password")
-  .option("--api-key <password>", "Router password to save (prefer VZROUTER_PASSWORD)")
+  .option("--api-key <password>", "Router password to save; - reads it from standard input")
   .option("--account <name>", "Named router (default: default)")
   .action(async (opts) => {
     const { authCommand } = await import("./cli/commands/auth.js");

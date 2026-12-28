@@ -27,30 +27,31 @@ from a computer on the router's network.
 
 ## Install
 
-You need **Node.js 22.18, 24.11 or newer** and Git.
+You need **Node.js 22.18, 24.11 or newer**.
+
+```bash
+npm install -g https://github.com/KirkPX/vzrouter-cli/releases/latest/download/vzrouter-cli.tgz
+vzrouter login
+```
+
+To update, run the same install line again. `vzrouter doctor` checks the install and prints the fix
+for anything wrong.
+
+On Windows, install Node with `winget install OpenJS.NodeJS.LTS`, then use a **new** PowerShell
+window, because an open window keeps the old PATH. You need no compiler.
+
+### Install from source
+
+To read or change the code, clone it. This also needs Git (`winget install Git.Git` on Windows).
 
 ```bash
 cd ~
 git clone https://github.com/KirkPX/vzrouter-cli.git
 cd vzrouter-cli
 npm run setup
-vzrouter login
 ```
 
-`cd ~` puts the tool in your home folder. A PowerShell window can open in a system folder,
-where the clone would fail or be hard to find. To update later:
-
-```bash
-cd ~/vzrouter-cli
-git pull
-npm run setup
-```
-
-`npm run setup` installs, builds, links, and then tells you where you stand. If the
-`vzrouter` command is not reachable yet, it says so and prints the fix.
-
-On Windows, install Node and Git with `winget install OpenJS.NodeJS.LTS Git.Git`, then use
-a **new** PowerShell window, because an open window keeps the old PATH. You need no compiler.
+To update it, run `git pull` and `npm run setup` in that folder.
 
 ## Sign in
 
@@ -276,7 +277,7 @@ it records a new certificate.
 
 ```bash
 vzrouter doctor            # this computer, the router, its networks and devices
-npm run doctor             # the same check, when the command itself is not found
+npm run doctor             # from source: the same check, when the command is not found
 ```
 
 - **"Not signed in"**: run `vzrouter login`, or set `VZROUTER_PASSWORD`.
@@ -298,7 +299,8 @@ vzrouter logout            # ends the router session and removes its saved crede
 npm uninstall -g vzrouter-cli
 ```
 
-The settings file stays. `vzrouter config path` shows where it is, before you uninstall.
+If you installed from source, delete the `~/vzrouter-cli` folder too. The settings file stays.
+`vzrouter config path` shows where it is, before you uninstall.
 
 ## Develop
 
