@@ -2,7 +2,7 @@
 // store, password, certificate), then signs in to the router and checks its Wi-Fi
 // networks and devices. `--repair` puts a renamed or switched-off network back the
 // way the settings say it should be; it never changes the main network. `--install`
-// checks this computer only, with no network call. The JSON follows the home doctor
+// checks this computer only, with no network call. The JSON follows a shared doctor
 // contract, so a hub command can join it with the other device CLIs. It never prints
 // a secret, and it reports problems without stopping.
 

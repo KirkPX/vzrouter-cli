@@ -219,6 +219,14 @@ describe("retries", () => {
     expect(router.paths().filter((p) => p === "POST /CRSP/getRouterDetails")).toHaveLength(2);
   });
 
+  it("a Retry-After of an hour stops with the refusal, and does not wait", async () => {
+    const router = fakeRouter((_req, path) =>
+      path === "/CRSP/getRouterDetails" ? { status: 429, headers: { "retry-after": "3600" } } : undefined
+    );
+    await expect(client(router).call("getRouterDetails")).rejects.toBeInstanceOf(ApiError);
+    expect(router.paths().filter((p) => p === "POST /CRSP/getRouterDetails")).toHaveLength(1);
+  });
+
   it("stops after maxRetries", async () => {
     const router = fakeRouter((_req, path) => (path === "/CRSP/getRouterDetails" ? { status: 429 } : undefined));
     const error = await client(router, { maxRetries: 3 }).call("getRouterDetails").catch((e: unknown) => e);

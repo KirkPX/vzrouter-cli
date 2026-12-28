@@ -1,6 +1,6 @@
 {
   "name": "vzrouter-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Administer a Verizon home router (Fios and 5G Home) from the terminal",
   "type": "module",
