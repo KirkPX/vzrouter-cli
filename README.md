@@ -5,6 +5,15 @@
 
 Administer a Verizon home router (Fios and 5G Home) from the terminal.
 
+```bash
+vzrouter status                       # is the router up?
+vzrouter devices                      # what is connected, and to which network
+vzrouter doctor                       # find and explain problems
+vzrouter ipv6 off --dry-run           # preview a change, send nothing
+```
+
+Unofficial: this project is not affiliated with Verizon.
+
 See whether the router is up, which devices are on which Wi-Fi network, and change a
 network's name, password or on/off state. `vzrouter doctor` checks the router and puts
 a renamed or switched-off guest or IoT network back the way you expect it.

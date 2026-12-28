@@ -27,7 +27,7 @@ use the firmware's request fields. An identifier in angle brackets is part of
 the request path. The network connection route uses 4 for LAN, 6 for coax and
 7 for the internet connection.
 
-| Endpoint | API use | Command | Tested with fakes | Proven live | Request or waiting batch |
+| Endpoint | API use | Command | Tested with fakes | Proven live | Request, or area of the change |
 |---|---|---|---|---|---|
 | `/CRSP/addRoutingTable` | Change | `call addRoutingTable --data-file <file>` | Yes | No | Internet, addressing and routing |
 | `/CRSP/checkForUpdates` | Change | `call checkForUpdates` | Yes | No | Firmware and restore |
@@ -192,18 +192,3 @@ the request path. The network connection route uses 4 for LAN, 6 for coax and
 | `/CRSP/upgradeFirmwareWithUrl` | Change | `call upgradeFirmwareWithUrl --data-file <file>` | Yes | No | Firmware and restore |
 | `/CRSP/upgradeModemFirmware` | Change | `call upgradeModemFirmware --upload <file>` | Yes | No | Firmware and restore |
 | `/CRSP/uploadContainerFile` | Change | `call uploadContainerFile --upload <file>` | Yes | No | Firmware and restore |
-
-## Waiting for Kirk
-
-Each change row names one of these five batches. All have passed fake tests.
-Say yes to a batch to review the exact requests for live proof. Say no to keep
-that batch waiting. Signing out also has fake proof. Live sign-out would end
-the current admin session.
-
-| Batch | Yes-or-no decision |
-|---|---|
-| Wi-Fi and local devices | Review changes to network names, radios, device details, Wi-Fi pairing and channel scans? These can disconnect devices or interrupt Wi-Fi. |
-| Access and firewall | Review changes to firewall and parental rules, schedules, port forwarding and automatic port access? These change what can reach devices and when. |
-| Internet, addressing and routing | Review changes to DNS, addresses and routes, and active connection tests? These can interrupt the internet connection or use its bandwidth. |
-| Firmware and restore | Review update checks, upgrades, imports and restores? An upgrade or restore can restart the router or replace its settings. |
-| Router administration and logs | Review changes to the admin password, management access, clock, logs and raw settings? These can change who can administer the router or remove records used for diagnosis. |

@@ -449,8 +449,8 @@ export class RouterClient {
       if (useCookies) this.storeCookies(res);
       if (isRetryable(res.status, method) && attempt < maxAttempts) {
         const delayMs = retryDelayMs(res, attempt, this.retryBaseDelayMs);
+        if (delayMs > MAX_RETRY_WAIT_MS) return res;
         this.onRetry?.({ attempt, maxRetries: maxAttempts, delayMs, status: res.status, operation });
-        if (delayMs > 2_147_483_647) return res;
         await sleep(delayMs);
         continue;
       }
@@ -593,6 +593,12 @@ export function isRetryable(status: number, method: RequestMethod): boolean {
   if (status >= 500 && status < 600) return IDEMPOTENT.has(method);
   return false;
 }
+
+/**
+ * The longest wait before a retry. A service can ask for an hour. Sleeping that long
+ * looks like a hang, so the command stops and reports the refusal instead.
+ */
+const MAX_RETRY_WAIT_MS = 60_000;
 
 /**
  * Retry-After wins: the server is saying when it will be ready. Otherwise back off
