@@ -27,7 +27,9 @@ export async function authCommand(opts: AuthOpts): Promise<void> {
     const { logoutCommand } = await import("./login.js");
     return logoutCommand(opts);
   }
-  if (opts.login || opts.apiKey) return authLogin(opts);
+  if (opts.login || opts.apiKey) {
+    return authLogin(opts.apiKey === "-" ? { ...opts, apiKey: await readKeyFromStdin() } : opts);
+  }
   return authStatus(opts);
 }
 
@@ -36,7 +38,7 @@ async function authLogin(opts: AuthOpts): Promise<void> {
   if (!apiKey) {
     throw new UsageError(
       "No API key given.",
-      "Run `vzrouter login`, or pass --api-key for automation."
+      "Run `vzrouter login`, or pipe the key into `vzrouter auth --login --api-key -`."
     );
   }
   const { account } = resolveConfig({ account: opts.account });
@@ -56,6 +58,22 @@ async function authLogin(opts: AuthOpts): Promise<void> {
     { saved: true, account, apiKey: redact(apiKey), credentialStore: savedTo, persistent: store.persistent },
     `Saved API key for account "${account}" (${redact(apiKey)}) in your ${storeLabel(savedTo)}.`
   );
+}
+
+/** `--api-key -` keeps the key out of shell history and the process list. */
+async function readKeyFromStdin(stdin: NodeJS.ReadStream = process.stdin): Promise<string> {
+  if (stdin.isTTY) {
+    throw new UsageError(
+      "--api-key - reads the key from standard input, but nothing is piped in.",
+      "Pipe the key in, or run `vzrouter login`, which asks for it without showing it."
+    );
+  }
+  let text = "";
+  stdin.setEncoding("utf-8");
+  for await (const chunk of stdin) text += chunk;
+  const key = text.trim();
+  if (!key) throw new UsageError("--api-key - read nothing from standard input.");
+  return key;
 }
 
 function authStatus(opts: AuthOpts): void {
